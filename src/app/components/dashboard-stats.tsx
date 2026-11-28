@@ -63,7 +63,7 @@ export async function DashboardStats({
   ];
   const completedSteps = steps.filter((step) => step.complete).length;
   const cards = [
-    { label: "Active projects", value: stats.activeProjects, detail: projectCount > stats.activeProjects ? `${projectCount - stats.activeProjects} project(s) are not marked Active · ${projectCount} total` : `All ${projectCount} projects are Active`, icon: "projects" as const, tone: "indigo" },
+    { label: "Active projects", value: stats.activeProjects, detail: projectCount > stats.activeProjects ? `${projectCount - stats.activeProjects} ${projectCount - stats.activeProjects === 1 ? "project is" : "projects are"} not marked Active · ${projectCount} total` : `All ${projectCount} projects are Active`, icon: "projects" as const, tone: "indigo" },
     { label: "Overdue tasks", value: stats.overdueTasks, detail: stats.overdueTasks > 0 ? "Tasks past their due date" : "No tasks past their due date", icon: "overdue" as const, tone: stats.overdueTasks > 0 ? "danger" : "slate" },
     { label: "Pending reviews", value: stats.pendingReviews, detail: stats.pendingReviews > 0 ? "Deliverables waiting for client decisions" : "No deliverables waiting for review", icon: "reviews" as const, tone: "amber" },
     { label: "Deliverable approval rate", value: stats.approvalRate === null ? "N/A" : `${stats.approvalRate}%`, detail: stats.approvalRate === null ? "No reviews yet" : `${stats.decidedReviews} completed review decisions`, icon: "approval" as const, tone: "emerald" },
