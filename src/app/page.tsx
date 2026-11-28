@@ -176,7 +176,7 @@ export default async function HomePage() {
             <p className="text-xs font-bold uppercase tracking-[.18em] text-indigo-600 dark:text-indigo-400">Straightforward pricing</p>
             <h2 className="mt-3 text-2xl font-semibold text-slate-950 dark:text-white sm:text-3xl">Open source, ready to self-host.</h2>
             <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-400">ClientFlow is an open-source project. You can inspect the code and run your own instance; hosting, email, and file-storage costs depend on the providers you choose.</p>
-            <Link href={primaryHref} className="mt-6 inline-flex rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-500">Get started</Link>
+            <Link href={primaryHref} className="mt-6 inline-flex rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-500">Create workspace</Link>
           </div>
         </div>
       </section>
