@@ -52,7 +52,7 @@ export default async function AppHomePage() {
 
   const workspace = membership.workspace;
   const workspaceTitle = titleCase(workspace.name);
-  const firstName = session.user.name?.trim().split(/\\s+/)[0] || "there";
+  const firstName = session.user.name?.trim().split(/\s+/)[0] || "there";
   return (
     <main className="mx-auto max-w-7xl px-6 py-10">
       <header className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-6 dark:border-slate-800">
