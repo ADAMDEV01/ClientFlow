@@ -20,11 +20,11 @@ function WorkspacePreview() {
               <p className="text-[10px] text-slate-500 dark:text-slate-400">Sample workspace</p>
             </div>
           </div>
-          <span className="rounded-full border border-indigo-100 bg-indigo-50 px-2.5 py-1 text-[9px] font-semibold text-indigo-700 dark:border-indigo-900 dark:bg-indigo-950 dark:text-indigo-300">Illustrative preview</span>
+          <span className="rounded-full border border-indigo-100 bg-indigo-50 px-2.5 py-1 text-[10px] font-semibold text-indigo-700 dark:border-indigo-900 dark:bg-indigo-950 dark:text-indigo-300">Illustrative preview</span>
         </div>
         <div className="grid gap-3 pt-3 sm:grid-cols-[120px_1fr]">
           <aside className="hidden rounded-xl bg-slate-50 p-3 dark:bg-slate-900 sm:block">
-            <p className="px-2 pb-3 text-[9px] font-bold uppercase tracking-[.12em] text-slate-600 dark:text-slate-300">Workspace</p>
+            <p className="px-2 pb-3 text-[10px] font-bold uppercase tracking-[.12em] text-slate-600 dark:text-slate-300">Workspace</p>
             <div className="space-y-1 text-[10px]">
               <p className="rounded-lg bg-indigo-100 px-2.5 py-2 font-semibold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">Overview</p>
               <p className="px-2.5 py-2 text-slate-500 dark:text-slate-400">Projects</p>
@@ -35,23 +35,23 @@ function WorkspacePreview() {
           <div className="min-w-0 space-y-3">
             <div className="flex items-end justify-between gap-3 px-1">
               <div>
-                <p className="text-[9px] font-semibold uppercase tracking-[.14em] text-indigo-600">Overview</p>
+                <p className="text-[10px] font-semibold uppercase tracking-[.14em] text-indigo-600">Overview</p>
                 <h2 className="mt-1 text-sm font-bold text-slate-900 dark:text-white sm:text-base">Your workspace</h2>
               </div>
-              <span className="rounded-lg bg-indigo-600 px-2.5 py-1.5 text-[9px] font-semibold text-white">New project</span>
+              <span className="rounded-lg bg-indigo-600 px-2.5 py-1.5 text-[10px] font-semibold text-white">New project</span>
             </div>
             <div className="grid grid-cols-3 gap-2">
               {[["3", "Projects"], ["5", "Open tasks"], ["2", "Reviews"]].map(([value, label]) => (
                 <div key={label} className="rounded-xl border border-slate-100 bg-white p-2.5 dark:border-slate-800 dark:bg-slate-950">
                   <p className="text-base font-bold tabular-nums text-slate-900 dark:text-white sm:text-lg">{value}</p>
-                  <p className="mt-1 text-[9px] text-slate-500 dark:text-slate-400">{label}</p>
+                  <p className="mt-1 text-[10px] text-slate-500 dark:text-slate-400">{label}</p>
                 </div>
               ))}
             </div>
             <div className="rounded-xl border border-slate-100 p-3 dark:border-slate-800">
               <div className="mb-3 flex items-center justify-between gap-2">
                 <p className="text-[10px] font-semibold text-slate-800 dark:text-slate-200">Recent projects</p>
-                <p className="text-[9px] font-medium text-indigo-600">View all</p>
+                <p className="text-[10px] font-medium text-indigo-600">View all</p>
               </div>
               <div className="space-y-3">
                 {[
@@ -60,20 +60,20 @@ function WorkspacePreview() {
                   ["Monthly report", "In progress", "30%", "w-[30%]"],
                 ].map(([name, phase, value, width]) => (
                   <div key={name} className="flex items-center gap-2.5">
-                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-indigo-50 text-[9px] font-bold text-indigo-600 dark:bg-indigo-950 dark:text-indigo-300">{name.slice(0, 1)}</span>
+                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-indigo-50 text-[10px] font-bold text-indigo-600 dark:bg-indigo-950 dark:text-indigo-300">{name.slice(0, 1)}</span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
-                        <p className="truncate text-[9px] font-semibold text-slate-800 dark:text-slate-200">{name}</p>
-                        <span className="text-[8px] text-slate-500">{value}</span>
+                        <p className="truncate text-[10px] font-semibold text-slate-800 dark:text-slate-200">{name}</p>
+                        <span className="text-[10px] text-slate-500">{value}</span>
                       </div>
                       <div className="mt-1 h-1 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"><div className={`h-full rounded-full bg-indigo-500 ${width}`} /></div>
-                      <p className="mt-1 text-[8px] text-slate-600 dark:text-slate-300">{phase}</p>
+                      <p className="mt-1 text-[10px] text-slate-600 dark:text-slate-300">{phase}</p>
                     </div>
                   </div>
                 ))}
               </div>
             </div>
-            <p className="px-1 text-center text-[9px] text-slate-600 dark:text-slate-300">Sample interface · illustrative content only</p>
+            <p className="px-1 text-center text-[10px] text-slate-600 dark:text-slate-300">Sample interface · illustrative content only</p>
           </div>
         </div>
       </div>
