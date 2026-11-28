@@ -52,12 +52,13 @@ export default async function AppHomePage() {
 
   const workspace = membership.workspace;
   const workspaceTitle = titleCase(workspace.name);
+  const firstName = session.user.name?.trim().split(/\s+/)[0] || "there";
   return (
     <main className="mx-auto max-w-7xl px-6 py-10">
       <header className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-6 dark:border-slate-800">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-950 dark:text-white">{workspaceTitle}</h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{roleLabel(membership.role)} workspace</p>
+          <h1 className="text-2xl font-semibold tracking-tight text-slate-950 dark:text-white">Welcome back, {firstName}</h1>
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{workspaceTitle} · {roleLabel(membership.role)} workspace</p>
         </div>
         <Link href="/app/projects" className="inline-flex items-center rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500">Create project</Link>
       </header>

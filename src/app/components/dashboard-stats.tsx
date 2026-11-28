@@ -63,10 +63,10 @@ export async function DashboardStats({
   ];
   const completedSteps = steps.filter((step) => step.complete).length;
   const cards = [
-    { label: "Active projects", value: stats.activeProjects, detail: `Projects marked Active · ${projectCount} total`, icon: "projects" as const, tone: "indigo" },
-    { label: "Overdue tasks", value: stats.overdueTasks, icon: "overdue" as const, tone: stats.overdueTasks > 0 ? "danger" : "slate" },
-    { label: "Pending reviews", value: stats.pendingReviews, icon: "reviews" as const, tone: "amber" },
-    { label: "Deliverable approval rate", value: stats.approvalRate === null ? "—" : `${stats.approvalRate}%`, icon: "approval" as const, tone: "emerald" },
+    { label: "Active projects", value: stats.activeProjects, detail: projectCount > stats.activeProjects ? `${projectCount - stats.activeProjects} ${projectCount - stats.activeProjects === 1 ? "project is" : "projects are"} not marked Active · ${projectCount} total` : `All ${projectCount} projects are Active`, icon: "projects" as const, tone: "indigo" },
+    { label: "Overdue tasks", value: stats.overdueTasks, detail: stats.overdueTasks > 0 ? "Tasks past their due date" : "No tasks past their due date", icon: "overdue" as const, tone: stats.overdueTasks > 0 ? "danger" : "slate" },
+    { label: "Pending reviews", value: stats.pendingReviews, detail: stats.pendingReviews > 0 ? "Deliverables waiting for client decisions" : "No deliverables waiting for review", icon: "reviews" as const, tone: "amber" },
+    { label: "Deliverable approval rate", value: stats.approvalRate === null ? "N/A" : `${stats.approvalRate}%`, detail: stats.approvalRate === null ? "No reviews yet" : `${stats.decidedReviews} completed review decisions`, icon: "approval" as const, tone: "emerald" },
   ];
 
   return (
@@ -137,14 +137,16 @@ export async function DashboardStats({
           <h2 className="font-semibold text-slate-950 dark:text-white">Tasks by status</h2>
           <p className="text-xs text-slate-600 dark:text-slate-400">Workspace-wide totals</p>
         </div>
-        <div className="mt-5 grid gap-x-6 sm:grid-cols-2 xl:grid-cols-4">
-          {Object.entries(stats.tasksByStatus).map(([status, count]) => (
-            <div key={status} className="flex items-center gap-3 border-t border-slate-100 py-4 dark:border-slate-800">
-              <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${statusColors[status as keyof typeof statusColors] ?? "bg-slate-400"}`} />
-              <p className="min-w-0 flex-1 text-sm font-medium text-slate-700 dark:text-slate-300">{statusLabels[status as keyof typeof statusLabels]}</p>
-              <p className="text-lg font-semibold tabular-nums text-slate-950 dark:text-white">{count}</p>
-            </div>
-          ))}
+        <div className="mt-5">
+          {taskCount > 0 ? <div className="grid gap-x-6 sm:grid-cols-2 xl:grid-cols-4">
+            {Object.entries(stats.tasksByStatus).map(([status, count]) => (
+              <div key={status} className="flex items-center gap-3 border-t border-slate-100 py-4 dark:border-slate-800">
+                <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${statusColors[status as keyof typeof statusColors] ?? "bg-slate-400"}`} />
+                <p className="min-w-0 flex-1 text-sm font-medium text-slate-700 dark:text-slate-300">{statusLabels[status as keyof typeof statusLabels]}</p>
+                <p className="text-lg font-semibold tabular-nums text-slate-950 dark:text-white">{count}</p>
+              </div>
+            ))}
+          </div> : <div className="rounded-xl border border-dashed border-slate-300 px-5 py-7 text-center dark:border-slate-700"><p className="text-sm font-semibold text-slate-800 dark:text-slate-200">No tasks to summarize yet</p><p className="mt-1 text-xs text-slate-600 dark:text-slate-400">Create a task in a project to see its status distribution here.</p><Link href={firstProjectId ? `/app/projects/${firstProjectId}` : "/app/projects"} className="mt-3 inline-flex text-xs font-bold text-indigo-700 hover:underline dark:text-indigo-300">{firstProjectId ? "Add your first task" : "Create a project first"}</Link></div>}
         </div>
         <p className="mt-3 text-xs leading-5 text-slate-600 dark:text-slate-400">
           Approval rate is based on completed client review decisions ({stats.decidedReviews} total).
