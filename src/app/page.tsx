@@ -77,8 +77,8 @@ function WorkspacePreview() {
           </div>
         </div>
       </div>
-      <div className="absolute -bottom-5 -left-3 hidden rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-xl dark:border-slate-700 dark:bg-slate-900 sm:block">
-        <p className="text-[9px] font-semibold text-slate-500 dark:text-slate-400">A clear workflow</p>
+      <div className="absolute -bottom-7 -right-3 hidden rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-xl dark:border-slate-700 dark:bg-slate-900 sm:block">
+        <p className="text-[10px] font-semibold text-slate-600 dark:text-slate-300">A clear workflow</p>
         <p className="mt-1 text-xs font-bold text-slate-900 dark:text-white">Client → Project → Delivery</p>
       </div>
     </section>
@@ -90,7 +90,7 @@ export default async function HomePage() {
   const primaryHref = session?.user?.id ? "/app" : "/register";
 
   return (
-    <main className="min-h-screen overflow-hidden">
+    <main className="min-h-screen overflow-x-clip">
       <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-5 sm:py-6">
         <Link href="/" className="flex items-center gap-2 text-lg font-bold tracking-tight text-indigo-700 dark:text-indigo-400">
           <span className="grid h-8 w-8 place-items-center rounded-xl bg-indigo-600 text-xs font-bold text-white">CF</span>
@@ -108,12 +108,12 @@ export default async function HomePage() {
         </div>
       </nav>
 
-      <section className="mx-auto grid max-w-7xl items-center gap-14 px-6 pb-24 pt-12 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(420px,1fr)] lg:gap-12 lg:pb-28 lg:pt-20">
+      <section className="mx-auto grid max-w-7xl items-center gap-12 px-6 pb-20 pt-8 sm:pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(420px,1fr)] lg:gap-12 lg:pb-24 lg:pt-12">
         <div className="max-w-2xl">
           <p className="inline-flex items-center gap-2 rounded-full border border-indigo-100 bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 dark:border-indigo-900 dark:bg-indigo-950/70 dark:text-indigo-300">
             For freelancers and small agencies
           </p>
-          <h1 className="mt-6 text-5xl font-semibold leading-[1.05] tracking-tight text-slate-950 dark:text-white sm:text-6xl xl:text-7xl">
+          <h1 className="mt-6 text-5xl font-semibold leading-[1.05] tracking-tight text-slate-950 dark:text-white sm:text-6xl xl:text-6xl">
             Client work,
             <span className="block text-indigo-600 dark:text-indigo-400">without the chaos.</span>
           </h1>
@@ -169,6 +169,22 @@ export default async function HomePage() {
           </article>
         ))}
       </section>
+
+      <section className="border-y border-slate-200 bg-slate-50/80 py-16 dark:border-slate-800 dark:bg-slate-900/40">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="mx-auto max-w-2xl rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-sm dark:border-slate-700 dark:bg-slate-950">
+            <p className="text-xs font-bold uppercase tracking-[.18em] text-indigo-600 dark:text-indigo-400">Straightforward pricing</p>
+            <h2 className="mt-3 text-2xl font-semibold text-slate-950 dark:text-white sm:text-3xl">Open source, ready to self-host.</h2>
+            <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-400">ClientFlow is an open-source project. You can inspect the code and run your own instance; hosting, email, and file-storage costs depend on the providers you choose.</p>
+            <Link href={primaryHref} className="mt-6 inline-flex rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-500">Get started</Link>
+          </div>
+        </div>
+      </section>
+      <footer className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-8 text-xs text-slate-600 dark:text-slate-400">
+        <span>ClientFlow · Client and project operations</span>
+        <div className="flex items-center gap-5"><Link href="/login" className="hover:text-indigo-600">Sign in</Link><a href="https://github.com/ADAMDEV01/ClientFlow" target="_blank" rel="noreferrer" className="hover:text-indigo-600">GitHub</a></div>
+        <span>Keep every delivery moving.</span>
+      </footer>
     </main>
   );
 }
