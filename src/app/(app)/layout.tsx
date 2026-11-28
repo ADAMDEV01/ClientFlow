@@ -25,7 +25,7 @@ export default async function TeamLayout({ children }: Readonly<{ children: Reac
             <details className="group relative">
               <summary aria-label="Account menu" className="flex cursor-pointer list-none items-center gap-2 rounded-xl border border-slate-200 bg-white py-1.5 pl-1.5 pr-2 text-sm font-medium text-slate-700 transition hover:border-indigo-200 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:border-indigo-900 dark:hover:bg-slate-900 [&::-webkit-details-marker]:hidden">
                 <span className="grid h-8 w-8 place-items-center rounded-lg bg-indigo-100 text-xs font-bold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">{initials}</span>
-                <span className="hidden max-w-28 truncate sm:block">{accountName}</span>
+                <span title={accountName} className="hidden max-w-36 truncate sm:block">{accountName}</span>
                 <svg aria-hidden="true" viewBox="0 0 20 20" className="h-4 w-4 text-slate-400"><path d="m5 7.5 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
               </summary>
               <div className="absolute right-0 top-[calc(100%+0.65rem)] z-50 w-64 rounded-2xl border border-slate-200 bg-white p-2 shadow-[0_18px_50px_rgba(15,23,42,0.16)] dark:border-slate-700 dark:bg-slate-900">
